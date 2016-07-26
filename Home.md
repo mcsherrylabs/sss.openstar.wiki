@@ -56,7 +56,7 @@ Describing a few random examples -
 2. The amount of money in the network could be linked to an ordinary online bank account such that the ledger controls the account and funds the identity of those making lodgements and authorises (or denies) attempted withdrawals 
 3. A virtual currency rewarded to the signers of the latest block.         
        
-The balance ledger currently inflates the ledger by creating tokens on every block close. This is for test purposes. (See [[Future Plans|asado#future]]  
+The balance ledger currently inflates the ledger by creating tokens on every block close. This is for test purposes. (See [[Future Plans|home#future]]  
  
 ###Identity Ledger
 The encumbrance 'encumber to private key' listed above differs from 'encumber to identity'. An output encumbered to a private key means proof of knowing the specific private key must be provided. An identity is a broader concept. An identity is a short potentially memorable string. All claimed identities are recorded in the ledger, in order to claim an identity you provide the string you wish to claim e.g. 'bob' and a public key. If bob has not been claimed, the identity bob is created and associated with the given public key. This transaction is recorded in the ledger and broadcast to the rest of the network where it forms part of the blockchain. Should someone else try to claim 'bob' their claim will fail as bob belongs to you. 
@@ -149,7 +149,7 @@ Note that only the merkle trees and block headers are required to prove the exis
 
 ##Consensus
      
-An asado network consists of two types of node, core nodes support the continuity of the network and a majority of these must be available to start the network. Non core nodes may drop off without affecting the network continuity. How the list of core nodes is formed [[varies!home#future]] but the simplest case is as a list of identities, ip addresses and port numbers. 
+An asado network consists of two types of node, core nodes support the continuity of the network and a majority of these must be available to start the network. Non core nodes may drop off without affecting the network continuity. How the list of core nodes is formed [[varies|home#future]] but the simplest case is as a list of identities, ip addresses and port numbers. 
     
 ```
     peers = ["bob:127.0.0.9:7071","eve:127.0.0.9:7081"]
@@ -255,8 +255,7 @@ The service could be expanded to implement strategies depending on who the sende
 
 An identity has a 'domain' postfix similar to an email address - bob@crazytown.org, 'bob' must be unique across the whole ledger. The domain allows a client to know which service node to post the message to. This lends itself to a certain amount of resilience in that if a homeNode (domain) gets shut down the identity can be migrated across to another domain. It also distributes the load of message storage across domains, just like email.  
    
-##Future 
- 
+##Future  
 - Group identities 
  Share an identity by linking users keys to it allowing messages to be downloaded by everyone in the group
   
