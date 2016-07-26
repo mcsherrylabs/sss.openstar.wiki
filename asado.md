@@ -1,6 +1,4 @@
-##asado  
-
-Asado is code for building blockchains. It is written in scala and uses AKKA IO for network communication. It attempts to isolate some parts of blockchain implementation that developers might be interested in tailoring for their own purposes.   
+asado is code for building blockchains. It is written in scala and uses AKKA IO for network communication. It attempts to isolate some parts of blockchain implementation that developers might be interested in tailoring for their own purposes.   
 
 Examining a blockchain as four requirements -  
 
