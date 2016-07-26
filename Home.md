@@ -6,8 +6,8 @@ Examining a blockchain as four requirements -
 
 - [[Ledgers|asado#ledgers]]
 - [[Blocks|asado#blocks]]
-- [[Consensus|asado#consensus]]
-- [[Network Access|asado#network-access]]
+- [[Consensus|asado]]
+- [[Network Access|asado]]
 
 This document describes how asado meets those requirements, where the extension points are and where the code is opinionated.
    
