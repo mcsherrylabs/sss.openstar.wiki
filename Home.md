@@ -11,11 +11,11 @@ Examining a blockchain as four requirements -
 
 This document describes how asado meets those requirements, where the extension points are and where the code is opinionated.
    
-Beyond the basic blockchain a proof of concept [[Message|home#message]] service has been created allowing users to charge for receiving 'mail'. This service and it's client are also described here.       
+Beyond the basic blockchain a proof of concept [[Message|home#message-service]] service has been created allowing users to charge for receiving 'mail'. This service and it's client are also described here.       
            
 FAIR WARNING This is Beta code at best, so do your own testing!
 
-A note on potential [[future directions|home#future-directions]]
+A note on potential [[future directions|home#future]]
 
 ##Ledgers 
 
