@@ -11,7 +11,7 @@ Examining a blockchain as four requirements -
 
 This document describes how asado meets those requirements, where the extension points are and where the code is opinionated.
    
-Beyond the basic blockchain a proof of concept [Message](#message-section) service has been created allowing users to charge for receiving 'mail'. This service and it's client are also described here.       
+Beyond the basic blockchain a proof of concept [[Message|home#message]] service has been created allowing users to charge for receiving 'mail'. This service and it's client are also described here.       
            
 FAIR WARNING This is Beta code at best, so do your own testing!
 
@@ -56,7 +56,7 @@ Describing a few random examples -
 2. The amount of money in the network could be linked to an ordinary online bank account such that the ledger controls the account and funds the identity of those making lodgements and authorises (or denies) attempted withdrawals 
 3. A virtual currency rewarded to the signers of the latest block.         
        
-The balance ledger currently inflates the ledger by creating tokens on every block close. This is for test purposes. (See [[Future Plans|asado#future-section]]  
+The balance ledger currently inflates the ledger by creating tokens on every block close. This is for test purposes. (See [[Future Plans|asado#future]]  
  
 ###Identity Ledger
 The encumbrance 'encumber to private key' listed above differs from 'encumber to identity'. An output encumbered to a private key means proof of knowing the specific private key must be provided. An identity is a broader concept. An identity is a short potentially memorable string. All claimed identities are recorded in the ledger, in order to claim an identity you provide the string you wish to claim e.g. 'bob' and a public key. If bob has not been claimed, the identity bob is created and associated with the given public key. This transaction is recorded in the ledger and broadcast to the rest of the network where it forms part of the blockchain. Should someone else try to claim 'bob' their claim will fail as bob belongs to you. 
@@ -149,7 +149,7 @@ Note that only the merkle trees and block headers are required to prove the exis
 
 ##Consensus
      
-An asado network consists of two types of node, core nodes support the continuity of the network and a majority of these must be available to start the network. Non core nodes may drop off without affecting the network continuity. How the list of core nodes is formed [varies](#future-section) but the simplest case is as a list of identities, ip addresses and port numbers. 
+An asado network consists of two types of node, core nodes support the continuity of the network and a majority of these must be available to start the network. Non core nodes may drop off without affecting the network continuity. How the list of core nodes is formed [[varies!home#future-section]] but the simplest case is as a list of identities, ip addresses and port numbers. 
     
 ```
     peers = ["bob:127.0.0.9:7071","eve:127.0.0.9:7081"]
@@ -192,7 +192,6 @@ In summary
 - should the leader drop off, another leader is elected within seconds and the network continues to accept transactions.
 - when a peer node returns, it syncs and becomes part of the network.
 
-<div id='network-section'/>  
 ##Network Access         
  
 Perhaps surprisingly, the identity ledger is fundamental to network operation. asado insists on a node having an identity in the ledger before it allows a connection. The identity itself can be claimed 'out of band' using a servlet or other means. The implication is that rules for participation in the network can be created by the networks designers.
