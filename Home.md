@@ -1,3 +1,5 @@
+## asado
+
 asado is code for building blockchains. It is written in scala and uses AKKA IO for network communication. It attempts to isolate some parts of blockchain implementation that developers might be interested in tailoring for their own purposes.   
 
 Examining a blockchain as four requirements -  
@@ -5,7 +7,7 @@ Examining a blockchain as four requirements -
 - [[Ledgers|asado#ledgers]]
 - [[Blocks|asado#blocks]]
 - [[Consensus|asado#consensus]]
-- [[Network Access|asado#network_access]]
+- [[Network Access|asado#network-access]]
 
 This document describes how asado meets those requirements, where the extension points are and where the code is opinionated.
    
@@ -13,16 +15,15 @@ Beyond the basic blockchain a proof of concept [Message](#message-section) servi
            
 FAIR WARNING This is Beta code at best, so do your own testing!
 
-A note on potential [future directions](#future-section)
+A note on potential [[future directions|asado#future-directions]]
 
-<div id='ledgers-section'/>
 ##Ledgers 
 
 - A ledger encapsulates state. 
 - Transactions are attempts to alter that state, they may succeed or fail. 
 - The state of a ledger may be read. 
  
-Using this fairly simple definition means many possible ledgers can be defined and supported by asado. There are two ledgers already implemented in the code base but many more can be added by implementing a simple interface ([more detail](https://github.com/mcsherrylabs/sss.asado/tree/documentation/sss.asado-ledger))
+Using this fairly simple definition means many possible ledgers can be defined and supported by asado. There are two ledgers already implemented in the code base but many more can be added by implementing a simple interface ([more detail](https://github.com/mcsherrylabs/sss.asado/tree/master/sss.asado-ledger))
    
 ```scala
   trait Ledger {
@@ -55,14 +56,14 @@ Describing a few random examples -
 2. The amount of money in the network could be linked to an ordinary online bank account such that the ledger controls the account and funds the identity of those making lodgements and authorises (or denies) attempted withdrawals 
 3. A virtual currency rewarded to the signers of the latest block.         
        
-The balance ledger currently inflates the ledger by creating tokens on every block close. This is for test purposes. (See [Future Plans](#future-section))  
+The balance ledger currently inflates the ledger by creating tokens on every block close. This is for test purposes. (See [[Future Plans|asado#future-section]]  
  
 ###Identity Ledger
 The encumbrance 'encumber to private key' listed above differs from 'encumber to identity'. An output encumbered to a private key means proof of knowing the specific private key must be provided. An identity is a broader concept. An identity is a short potentially memorable string. All claimed identities are recorded in the ledger, in order to claim an identity you provide the string you wish to claim e.g. 'bob' and a public key. If bob has not been claimed, the identity bob is created and associated with the given public key. This transaction is recorded in the ledger and broadcast to the rest of the network where it forms part of the blockchain. Should someone else try to claim 'bob' their claim will fail as bob belongs to you. 
            
-To add a second backup key to bob's identity a transaction is crafted linking bob's identity with a second public key. Note that this transaction is only accepted because it is signed with the private key of the original public key bob used to claim his identity. Thus bob may assign several public keys to his identity. Going back to our encumbrance, should the private key of an an output encumbered to a private key be lost the output is gone forever, however the balance ledger output encumbered to an identity can be decumbered by *any* of the private keys in the identity ledger.
+To add a second backup key to bob's identity a transaction is crafted linking bob's identity with a second public key. Note that this transaction is only accepted because it is signed with the private key of the original public key bob used to claim his identity. Thus bob may assign several public keys to his identity. Going back to our encumbrance, should the private key of an an output encumbered to a private key be lost the output is gone forever, however the balance ledger output encumbered to an identity can be de-cumbered by *any* of the private keys in the identity ledger.
    
-If the identity has already been claimed, the transaction is rejected, if not, that public key (and tag) is registered to identity bob. This transaction is recorded in the ledger and broadcast to the rest of the network where it forms part of the blockchain. Bob may then add other keys to his identity by sending a new transaction linking his identity with a new key. Assumming the transaction is valid it is broadcast across the network and then Bob may sign new transactions with the second key and these will also be accepted. He may continue to use his first key or he may decide to unlink his first key. 
+If the identity has already been claimed, the transaction is rejected, if not, that public key (and tag) is registered to identity bob. This transaction is recorded in the ledger and broadcast to the rest of the network where it forms part of the blockchain. Bob may then add other keys to his identity by sending a new transaction linking his identity with a new key. Assuming the transaction is valid it is broadcast across the network and then Bob may sign new transactions with the second key and these will also be accepted. He may continue to use his first key or he may decide to unlink his first key. 
 
 This identity bootstrapping is quite a flexible way to provide a spectrum of security. The identity may have a single key associated with it and may live for a single block or may be a persons name, have several keys and be linked to another identity trusted to sign a new key into existence should they lose all their keys.                      
     
@@ -131,9 +132,8 @@ class IdentityLedger(ledgerId: Byte, idLedgerStorage: IdentityService) extends  
 }
 ```                 
  
-The identity ledger contains the state of all known identites and maintains the relationship between identities and their keys. Note the balance ledger depends on the identity ledger through the 'encumber to identity' encumbrance. Further on it will be shown that network access is also dependent on the identity ledger. asado is opinionated about identity. Note that an identity can represent many things, a network node, an organization, a person, a group, an event, or nothing at all....                          
+The identity ledger contains the state of all known identities and maintains the relationship between identities and their keys. Note the balance ledger depends on the identity ledger through the 'encumber to identity' encumbrance. Further on it will be shown that network access is also dependent on the identity ledger. asado is opinionated about identity. Note that an identity can represent many things, a network node, an organization, a person, a group, an event, or nothing at all....                          
  
-<div id='blocks-section'/>
 ##Blocks
 
 Every transaction accepted by a ledger becomes part of a block. When a transaction arrives at the lead node in the network and is accepted by the ledger asado persists that tx to the block and propagates that tx to all connected nodes in the quorum. asado can be configured to close a block after a certain amount of time has expired or as a result of a threshold number of transactions being accepted. 
@@ -147,8 +147,6 @@ Thus every block header in the chain is derived from every previous block header
 
 Note that only the merkle trees and block headers are required to prove the existence of a transaction in the block chain.  
 
-
-<div id='consensus-section'/>
 ##Consensus
      
 An asado network consists of two types of node, core nodes support the continuity of the network and a majority of these must be available to start the network. Non core nodes may drop off without affecting the network continuity. How the list of core nodes is formed [varies](#future-section) but the simplest case is as a list of identities, ip addresses and port numbers. 
@@ -192,7 +190,7 @@ Non core nodes download and validate blocks but do not form part of the quorum a
 In summary 
 - each node (including non-core nodes) can examine every transaction and verify it.
 - should the leader drop off, another leader is elected within seconds and the network continues to accept transactions.
-- when a peer node returns, it synchs and becomes part of the network.
+- when a peer node returns, it syncs and becomes part of the network.
 
 <div id='network-section'/>  
 ##Network Access         
@@ -203,7 +201,6 @@ The identity is also used to sign block headers at block close time such that a 
          
 [A more detailed description of the network connection module](https://github.com/mcsherrylabs/sss.asado/tree/master/sss.asado-network)     
    
-<div id='message-section'/>  
 ##Message Service
 
 A services node includes core node functionality does but also includes sundry services such as the Message service and the Claims servlet. A services node may or may not be configured to be part of the core network.
@@ -259,7 +256,6 @@ The service could be expanded to implement strategies depending on who the sende
 
 An identity has a 'domain' postfix similar to an email address - bob@crazytown.org, 'bob' must be unique across the whole ledger. The domain allows a client to know which service node to post the message to. This lends itself to a certain amount of resilience in that if a homeNode (domain) gets shut down the identity can be migrated across to another domain. It also distributes the load of message storage across domains, just like email.  
    
-<div id='future-section'/>
 ##Future 
  
 - Group identities 
