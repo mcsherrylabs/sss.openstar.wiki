@@ -15,7 +15,7 @@ Beyond the basic blockchain a proof of concept [[Message|home#message]] service 
            
 FAIR WARNING This is Beta code at best, so do your own testing!
 
-A note on potential [[future directions|asado#future-directions]]
+A note on potential [[future directions|home#future-directions]]
 
 ##Ledgers 
 
