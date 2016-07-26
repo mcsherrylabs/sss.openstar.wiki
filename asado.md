@@ -3,7 +3,7 @@ asado is code for building blockchains. It is written in scala and uses AKKA IO 
 Examining a blockchain as four requirements -  
 
 [Consensus](https://github.com/mcsherrylabs/sss.asado/wiki/asado#consensus-section)
-- [Ledgers](#ledgers-section)
+- [[Ledgers|asado#ledgers]]
 - [Blocks](#blocks-section)
 - [Consensus](#consensus-section)
 - [Network Access](#network-section)
