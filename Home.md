@@ -23,7 +23,7 @@ A note on potential [[future directions|home#future]]
 - Transactions are attempts to alter that state, they may succeed or fail. 
 - The state of a ledger may be read. 
  
-Using this fairly simple definition means many possible ledgers can be defined and supported by asado. There are two ledgers already implemented in the code base but many more can be added by implementing a simple interface ([more detail](https://github.com/mcsherrylabs/sss.asado/tree/master/sss.asado-ledger))
+Using this fairly simple definition means many possible ledgers can be defined and supported by asado. There are two ledgers already implemented in the code base but many more can be added by implementing a simple interface ( [more detail](https://github.com/mcsherrylabs/sss.asado/tree/master/sss.asado-ledger) )
    
 ```scala
   trait Ledger {
@@ -149,7 +149,7 @@ Note that only the merkle trees and block headers are required to prove the exis
 
 ##Consensus
      
-An asado network consists of two types of node, core nodes support the continuity of the network and a majority of these must be available to start the network. Non core nodes may drop off without affecting the network continuity. How the list of core nodes is formed [[varies!home#future-section]] but the simplest case is as a list of identities, ip addresses and port numbers. 
+An asado network consists of two types of node, core nodes support the continuity of the network and a majority of these must be available to start the network. Non core nodes may drop off without affecting the network continuity. How the list of core nodes is formed [[varies!home#future]] but the simplest case is as a list of identities, ip addresses and port numbers. 
     
 ```
     peers = ["bob:127.0.0.9:7071","eve:127.0.0.9:7081"]
