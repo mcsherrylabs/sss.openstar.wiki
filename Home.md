@@ -17,7 +17,7 @@ FAIR WARNING This is Beta code at best, so do your own testing!
 
 A note on potential [[future directions|home#future]]
 
-##Ledgers 
+## Ledgers 
 
 - A ledger encapsulates state. 
 - Transactions are attempts to alter that state, they may succeed or fail. 
